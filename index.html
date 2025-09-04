@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCCTV - AI-Powered Surveillance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --gray: #95a5a6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 100%;
+            padding: 0 15px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 24px;
+        }
+        
+        .logo h1 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .nav-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .nav-icons i {
+            font-size: 20px;
+            cursor: pointer;
+        }
+        
+        .main-content {
+            padding: 20px 0;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section-title h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .cameras-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .camera-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .camera-status {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            z-index: 2;
+        }
+        
+        .status-online {
+            background-color: var(--success);
+        }
+        
+        .status-offline {
+            background-color: var(--danger);
+        }
+        
+        .camera-thumbnail {
+            height: 120px;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://placehold.co/600x400/2c3e50/ecf0f1?text=Live+Feed');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .play-button {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .play-button i {
+            color: var(--secondary);
+            font-size: 20px;
+        }
+        
+        .camera-info {
+            padding: 12px;
+        }
+        
+        .camera-info h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .camera-details {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 12px;
+        }
+        
+        .events-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .event-item {
+            display: flex;
+            gap: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            align-items: center;
+        }
+        
+        .event-image {
+            width: 70px;
+            height: 70px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .event-content {
+            flex: 1;
+        }
+        
+        .event-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .event-desc {
+            font-size: 13px;
+            color: var(--gray);
+            margin-bottom: 5px;
+        }
+        
+        .event-time {
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        .ai-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-right: 5px;
+        }
+        
+        .badge-face {
+            background-color: #ffeaa7;
+            color: #d35400;
+        }
+        
+        .badge-vehicle {
+            background-color: #d6eaf8;
+            color: #2980b9;
+        }
+        
+        .badge-animal {
+            background-color: #d5f5e3;
+            color: #27ae60;
+        }
+        
+        .controls-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .control-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+        }
+        
+        .control-icon {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .control-icon i {
+            font-size: 20px;
+            color: var(--secondary);
+        }
+        
+        .control-card h3 {
+            font-size: 14px;
+            color: var(--dark);
+        }
+        
+        .tab-nav {
+            display: flex;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .tab-btn {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--gray);
+        }
+        
+        .tab-btn.active {
+            background: white;
+            color: var(--secondary);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+        
+        .setting-info h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .setting-info p {
+            font-size: 13px;
+            color: var(--gray);
+        }
+        
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+        }
+        
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: var(--secondary);
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+        
+        footer {
+            background: white;
+            padding: 20px 0;
+            text-align: center;
+            color: var(--gray);
+            font-size: 14px;
+            margin-top: 20px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .modal-header {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h2 {
+            font-size: 18px;
+        }
+        
+        .close-modal {
+            cursor: pointer;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: var(--secondary);
+        }
+        
+        .btn-success {
+            background: var(--success);
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+        
+        .video-placeholder {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(231, 76, 60, 0.8);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .video-controls {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+        }
+        
+        .video-control {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .video-control i {
+            font-size: 20px;
+            color: var(--dark);
+        }
+        
+        @media (min-width: 768px) {
+            .container {
+                max-width: 750px;
+            }
+            
+            .cameras-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+            
+            .controls-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .container {
+                max-width: 970px;
+            }
+            
+            .cameras-grid {
+                grid-template-columns: 1fr 1fr 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-video"></i>
+                    <h1>SmartCCTV</h1>
+                </div>
+                <div class="nav-icons">
+                    <i class="fas fa-bell" onclick="toggleModal('notifications-modal')"></i>
+                    <i class="fas fa-cog" onclick="toggleModal('settings-modal')"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container main-content">
+        <div class="section">
+            <div class="section-title">
+                <h2>My Cameras</h2>
+                <i class="fas fa-plus" onclick="toggleModal('add-camera-modal')"></i>
+            </div>
+            <div class="cameras-grid">
+                <div class="camera-card">
+                    <div class="camera-status status-online"></div>
+                    <div class="camera-thumbnail">
+                        <div class="play-button" onclick="toggleModal('live-view-modal')">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="camera-info">
+                        <h3>Front Entrance</h3>
+                        <div class="camera-details">
+                            <span>85% Battery</span>
+                            <span>Wi-Fi</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="camera-card">
+                    <div class="camera-status status-online"></div>
+                    <div class="camera-thumbnail">
+                        <div class="play-button" onclick="toggleModal('live-view-modal')">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="camera-info">
+                        <h3>Backyard</h3>
+                        <div class="camera-details">
+                            <span>72% Battery</span>
+                            <span>BLE</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="camera-card">
+                    <div class="camera-status status-offline"></div>
+                    <div class="camera-thumbnail">
+                        <div class="play-button" onclick="toggleModal('live-view-modal')">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="camera-info">
+                        <h3>Driveway</h3>
+                        <div class="camera-details">
+                            <span>0% Battery</span>
+                            <span>Wi-Fi</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="camera-card">
+                    <div class="camera-status status-online"></div>
+                    <div class="camera-thumbnail">
+                        <div class="play-button" onclick="toggleModal('live-view-modal')">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="camera-info">
+                        <h3>Living Room</h3>
+                        <div class="camera-details">
+                            <span>92% Battery</span>
+                            <span>Wi-Fi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">
+                <h2>Recent Events</h2>
+                <i class="fas fa-filter" onclick="toggleModal('filter-modal')"></i>
+            </div>
+            <div class="events-list">
+                <div class="event-item">
+                    <div class="event-image">
+                        <img src="https://placehold.co/300x200/3b82f6/white?text=Face+Detected" alt="Event">
+                    </div>
+                    <div class="event-content">
+                        <div class="event-title">
+                            <span class="ai-badge badge-face">Face</span> Unknown person detected
+                        </div>
+                        <div class="event-desc">Front Entrance camera detected a face</div>
+                        <div class="event-time">5 minutes ago</div>
+                    </div>
+                </div>
+                
+                <div class="event-item">
+                    <div class="event-image">
+                        <img src="https://placehold.co/300x200/10b981/white?text=Animal+Detected" alt="Event">
+                    </div>
+                    <div class="event-content">
+                        <div class="event-title">
+                            <span class="ai-badge badge-animal">Animal</span> Animal detected
+                        </div>
+                        <div class="event-desc">Backyard camera detected an animal</div>
+                        <div class="event-time">15 minutes ago</div>
+                    </div>
+                </div>
+                
+                <div class="event-item">
+                    <div class="event-image">
+                        <img src="https://placehold.co/300x200/ef4444/white?text=Vehicle+Detected" alt="Event">
+                    </div>
+                    <div class="event-content">
+                        <div class="event-title">
+                            <span class="ai-badge badge-vehicle">Vehicle</span> Vehicle detected
+                        </div>
+                        <div class="event-desc">Driveway camera detected a vehicle</div>
+                        <div class="event-time">30 minutes ago</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">
+                <h2>Quick Controls</h2>
+            </div>
+            <div class="controls-grid">
+                <div class="control-card" onclick="toggleModal('zones-modal')">
+                    <div class="control-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Detection Zones</h3>
+                </div>
+                
+                <div class="control-card" onclick="toggleModal('ai-settings-modal')">
+                    <div class="control-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI Settings</h3>
+                </div>
+                
+                <div class="control-card" onclick="toggleModal('storage-modal')">
+                    <div class="control-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Storage</h3>
+                </div>
+                
+                <div class="control-card" onclick="toggleModal('firmware-modal')">
+                    <div class="control-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3>Firmware Update</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="live-view-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Front Entrance - Live View</h2>
+                <span class="close-modal" onclick="toggleModal('live-view-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="video-container">
+                    <img src="https://placehold.co/600x400/000000/white?text=Live+Video+Feed" alt="Live Feed" class="video-placeholder">
+                    <div class="video-overlay">LIVE</div>
+                </div>
+                <div class="video-controls">
+                    <div class="video-control">
+                        <i class="fas fa-volume-mute"></i>
+                    </div>
+                    <div class="video-control">
+                        <i class="fas fa-pause"></i>
+                    </div>
+                    <div class="video-control">
+                        <i class="fas fa-expand"></i>
+                    </div>
+                    <div class="video-control">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="settings-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <span class="close-modal" onclick="toggleModal('settings-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="tab-nav">
+                    <div class="tab-btn active" onclick="switchTab('general-tab')">General</div>
+                    <div class="tab-btn" onclick="switchTab('notifications-tab')">Notifications</div>
+                    <div class="tab-btn" onclick="switchTab('security-tab')">Security</div>
+                </div>
+                
+                <div class="tab-content active" id="general-tab">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h3>Cloud Storage</h3>
+                            <p>Store video clips in the cloud</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h3>Local Storage</h3>
+                            <p>Save video clips on this device</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h3>Auto Download</h3>
+                            <p>Automatically save important events</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="notifications-tab">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h3>Push Notifications</h3>
+                            <p>Receive alerts for detected events</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h3>Email Alerts</h3>
+                            <p>Send event notifications to email</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h3>Sound Alerts</h3>
+                            <p>Play sound when events are detected</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="security-tab">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h3>Two-Factor Authentication</h3>
+                            <p>Add an extra layer of security</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h3>Encrypt Data</h3>
+                            <p>Encrypt all stored video data</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h3>Auto Logout</h3>
+                            <p>Log out after 15 minutes of inactivity</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" style="margin-top: 20px;">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="ai-settings-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>AI Detection Settings</h2>
+                <span class="close-modal" onclick="toggleModal('ai-settings-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h3>AI Detection</h3>
+                        <p>Enable smart object detection</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h3>Face Recognition</h3>
+                        <p>Detect and recognize faces</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h3>Vehicle Detection</h3>
+                        <p>Detect vehicles</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h3>Animal Detection</h3>
+                        <p>Detect animals</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sensitivity">Detection Sensitivity</label>
+                    <input type="range" id="sensitivity" min="0" max="100" value="70">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>Low</span>
+                        <span>70%</span>
+                        <span>High</span>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="add-camera-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Camera</h2>
+                <span class="close-modal" onclick="toggleModal('add-camera-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="camera-name">Camera Name</label>
+                    <input type="text" id="camera-name" placeholder="e.g., Front Door">
+                </div>
+                
+                <div class="form-group">
+                    <label for="camera-type">Connection Type</label>
+                    <select id="camera-type">
+                        <option value="wifi">Wi-Fi</option>
+                        <option value="ble">Bluetooth Low Energy (BLE)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="camera-role">Access Role</label>
+                    <select id="camera-role">
+                        <option value="admin">Admin (Full Access)</option>
+                        <option value="user">User (View Only)</option>
+                        <option value="guest">Guest (Limited Access)</option>
+                    </select>
+                </div>
+                
+                <button class="btn btn-success">Pair Camera</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="firmware-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Firmware Update</h2>
+                <span class="close-modal" onclick="toggleModal('firmware-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h3>Current Version</h3>
+                        <p>v2.1.3</p>
+                    </div>
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h3>Available Version</h3>
+                        <p>v2.3.4</p>
+                    </div>
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h3>Update Size</h3>
+                        <p>145 MB</p>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="update-method">Update Method</label>
+                    <select id="update-method">
+                        <option value="wifi">Wi-Fi (Recommended)</option>
+                        <option value="cellular">Cellular Data</option>
+                    </select>
+                </div>
+                
+                <button class="btn btn-primary">Download and Install</button>
+                <button class="btn" style="margin-top: 10px; background: var(--gray);">Remind Me Later</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>SmartCCTV &copy; 2023 | AI-Powered Surveillance System</p>
+            <p>All data is encrypted and securely stored</p>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle modals
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal.style.display === 'flex') {
+                modal.style.display = 'none';
+            } else {
+                modal.style.display = 'flex';
+            }
+        }
+        
+        // Switch tabs in settings
+        function switchTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Deactivate all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Activate selected tab
+            document.getElementById(tabId).classList.add('active');
+            
+            // Find and activate the button that corresponds to this tab
+            const activeBtn = document.querySelector(`.tab-btn[onclick="switchTab('${tabId}')"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+        }
+        
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+        
+        // Update sensitivity value display
+        const sensitivitySlider = document.getElementById('sensitivity');
+        if (sensitivitySlider) {
+            sensitivitySlider.addEventListener('input', function() {
+                const valueDisplay = this.nextElementSibling.querySelector('span:nth-child(2)');
+                valueDisplay.textContent = this.value + '%';
+            });
+        }
+        
+        // Simulate receiving a notification
+        setTimeout(() => {
+            // This would be a push notification in a real app
+            console.log("Simulated notification: Motion detected at Front Entrance");
+        }, 5000);
+    </script>
+</body>
+</html>
